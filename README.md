@@ -10,12 +10,12 @@ legend, optional auto-contrast in-cell value labels, column/row sorting, square
 cells, and emits events you can hook (click the chart, click/hover a cell to
 drill in).
 
-- **Component tag:** `x-2114311-heatmap-chart-uic`
-- **Scope:** `x_2114311_heat_0`
+- **Component tag:** `x-1295779-heatmap-chart-uic`
+- **Scope:** `x_1295779_heat_0`
 - **Renderer:** Seismic (`@servicenow/ui-renderer-snabbdom`) + D3 v7
 
 > **Sibling of the D3 Line / Column charts.** This component shares their vendor
-> prefix (`x_2114311`) and architecture, but its **data shape is different** --
+> prefix (`x_1295779`) and architecture, but its **data shape is different** --
 > see [Data shape -- how it differs from the line/column chart](#data-shape----how-it-differs-from-the-linecolumn-chart).
 
 ---
@@ -23,7 +23,7 @@ drill in).
 ## Project layout
 
 ```
-src/x-2114311-heatmap-chart-uic/
+src/x-1295779-heatmap-chart-uic/
 |-- index.js        # createCustomElement: properties, view (stable container), lifecycle handlers
 |-- chart.js        # drawChart(container, props, dispatch) -- the D3 rendering
 |-- sampleData.js   # SAMPLE_DATA fallback so it renders on drop
@@ -275,28 +275,28 @@ mimic the native Data Visualization layout.
 
 ### Display
 
-| Property                | `name`                       | Default                  | Description                                                                            |
-| ----------------------- | ---------------------------- | ------------------------ | -------------------------------------------------------------------------------------- |
-| Chart height (px)       | `chartHeight`                | `360`                    | Ignored when Cell aspect is Square.                                                    |
-| Base font family        | `fontFamily`                 | blank                    | Inherit from the page when blank.                                                      |
-| Drop shadow             | `dropShadow`                 | `false`                  | Soft drop shadow on the cells.                                                         |
-| Shadow color / blur     | `shadowColor` / `shadowBlur` | `rgba(0,0,0,0.25)` / `4` | When drop shadow on.                                                                   |
-| Hover highlight         | `hoverHighlight`             | `true`                   | Outline the hovered cell.                                                              |
-| Animate                 | `animate`                    | `true`                   | Fade/grow cells in on first render and data change.                                    |
-| Animation duration (ms) | `animationDuration`          | `800`                    |                                                                                        |
-| Animation easing        | `animationEasing`            | `Cubic out`              | Linear, Cubic out, Cubic in-out, Quad out, Exp out, Back out, Bounce out, Elastic out. |
-| Animation stagger (ms)  | `animationStagger`           | `6`                      | Per-cell diagonal cascade delay.                                                       |
+| Property                | `name`                             | Default                  | Description                                                                            |
+| ----------------------- | ---------------------------------- | ------------------------ | -------------------------------------------------------------------------------------- |
+| Chart height (px)       | `height`                           | `360`                    | Ignored when Cell aspect is Square.                                                    |
+| Base font family        | `chartFontFamily`                  | blank                    | Inherit from the page when blank.                                                      |
+| Drop shadow             | `dropShadow`                       | `false`                  | Soft drop shadow on the cells.                                                         |
+| Shadow color / blur     | `dropShadowColor` / `blurAmountPx` | `rgba(0,0,0,0.25)` / `4` | When drop shadow on.                                                                   |
+| Hover highlight         | `hoverHighlight`                   | `true`                   | Outline the hovered cell.                                                              |
+| Animate                 | `animate`                          | `true`                   | Fade/grow cells in on first render and data change.                                    |
+| Animation duration (ms) | `animationDuration`                | `800`                    |                                                                                        |
+| Animation easing        | `animationEasing`                  | `Cubic out`              | Linear, Cubic out, Cubic in-out, Quad out, Exp out, Back out, Bounce out, Elastic out. |
+| Animation stagger (ms)  | `animationStagger`                 | `6`                      | Per-cell diagonal cascade delay.                                                       |
 
 ### Cells
 
-| Property           | `name`             | Default   | Description                                                                   |
-| ------------------ | ------------------ | --------- | ----------------------------------------------------------------------------- |
-| Cell gap (px)      | `cellPadding`      | `2`       | Gap between cells (0 = touching).                                             |
-| Corner radius (px) | `cellCornerRadius` | `2`       | Rounded cell corners.                                                         |
-| Border color       | `cellStroke`       | blank     | Per-cell stroke; blank = none.                                                |
-| Border width (px)  | `cellStrokeWidth`  | `0`       |                                                                               |
-| Aspect             | `cellAspect`       | `Fit`     | **Fit** (stretch to size) or **Square** (force square cells; height derived). |
-| No-data color      | `noDataColor`      | `#f3f4f6` | Fill for (x,y) with no data. `transparent` leaves a gap.                      |
+| Property           | `name`            | Default   | Description                                                                   |
+| ------------------ | ----------------- | --------- | ----------------------------------------------------------------------------- |
+| Cell gap (px)      | `cellPadding`     | `2`       | Gap between cells (0 = touching).                                             |
+| Corner radius (px) | `cornerRadius`    | `2`       | Rounded cell corners.                                                         |
+| Border color       | `cellBorderColor` | blank     | Per-cell stroke; blank = none.                                                |
+| Border width (px)  | `cellBorderWidth` | `0`       |                                                                               |
+| Aspect             | `cellAspect`      | `Fit`     | **Fit** (stretch to size) or **Square** (force square cells; height derived). |
+| No-data color      | `noDataColor`     | `#f3f4f6` | Fill for (x,y) with no data. `transparent` leaves a gap.                      |
 
 ### Colors
 
@@ -316,7 +316,7 @@ mimic the native Data Visualization layout.
 | ------------------- | --------------- | -------- | ------------------------------------------------------------------- |
 | Column sort         | `sortX`         | `None`   | None / Ascending / Descending (by label) / By value (column total). |
 | Title               | `xAxisLabel`    | blank    |                                                                     |
-| Position            | `xAxisPosition` | `Bottom` | Bottom or Top column labels.                                        |
+| Position            | `axisPosition`  | `Bottom` | Bottom or Top column labels.                                        |
 | Tick label rotation | `xTickRotation` | `0`      | Degrees, e.g. -45.                                                  |
 
 ### Y-axis (rows)
@@ -348,17 +348,17 @@ mimic the native Data Visualization layout.
 
 | Property                  | `name`              | Default | Description                                                 |
 | ------------------------- | ------------------- | ------- | ----------------------------------------------------------- |
-| Show cell values          | `showCellLabels`    | `false` | Draw the value inside each cell.                            |
-| Value format              | `cellLabelFormat`   | blank   | D3 number format for in-cell labels.                        |
-| Font size                 | `cellLabelFontSize` | `11`    |                                                             |
-| Color                     | `cellLabelColor`    | blank   | Blank = **auto black/white contrast** per cell vs its fill. |
+| Show cell values          | `showDataLabels`    | `false` | Draw the value inside each cell.                            |
+| Value format              | `dataLabelFormat`   | blank   | D3 number format for in-cell labels.                        |
+| Font size                 | `dataLabelFontSize` | `11`    |                                                             |
+| Color                     | `dataLabelColor`    | blank   | Blank = **auto black/white contrast** per cell vs its fill. |
 | Hide below cell size (px) | `cellLabelMinSize`  | `18`    | Hide labels when cells are smaller than this.               |
 
 ### Tooltip
 
 | Property                | `name`                                   | Default                                 | Description                                                                                                                                                                                 |
 | ----------------------- | ---------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Show tooltip            | `showTooltip`                            | `true`                                  |                                                                                                                                                                                             |
+| Show tooltip            | `tooltipShow`                            | `true`                                  |                                                                                                                                                                                             |
 | Template                | `tooltipTemplate`                        | `{swatch}<strong>{x} . {y}</strong>...` | Tokens: `{x}`, `{y}`, `{value}`, `{formattedValue}`, `{rowIndex}`, `{colIndex}`, `{swatch}`, `{color}`, plus any custom cell key. Interpolated values are HTML-escaped (except `{swatch}`). |
 | Follow cursor           | `tooltipFollowCursor`                    | `true`                                  |                                                                                                                                                                                             |
 | Background / Text color | `tooltipBackground` / `tooltipTextColor` | `rgba(17,24,39,0.92)` / `#ffffff`       |                                                                                                                                                                                             |
@@ -380,7 +380,7 @@ mimic the native Data Visualization layout.
 - **Domain bounds:** `colorMin` / `colorMax` pin the color domain (blank = auto
   from data) so multiple heatmaps can share one color scale.
 - **Reverse:** `reverseColors` flips the interpolator.
-- **Auto-contrast labels:** when `cellLabelColor` is blank, each in-cell value
+- **Auto-contrast labels:** when `dataLabelColor` is blank, each in-cell value
   label is drawn black or white based on the relative luminance of its cell color,
   so labels stay legible across the ramp.
 
@@ -405,7 +405,7 @@ calls `stopPropagation()` so it doesn't also fire `CHART_CLICKED`.
 `chart.js` imports only d3 submodules, so it can be bundled and run headless:
 
 ```bash
-node scripts/verify_chart.mjs --chart src/x-2114311-heatmap-chart-uic/chart.js
+node scripts/verify_chart.mjs --chart src/x-1295779-heatmap-chart-uic/chart.js
 ```
 
 The harness esbuild-bundles `chart.js` with real d3, runs `drawChart` in jsdom
@@ -414,3 +414,29 @@ colors, sparse data, cell labels, the explicit-order object form, square aspect,
 x-axis top, every sort, legend right/bottom, single cell, empty data, all-equal
 values, a large matrix, tick rotation, ...) and asserts an `<svg>` is produced
 with no exceptions.
+
+## Metrics Portal — configuring the chart with one JSON object (`displayConfig`)
+
+Alongside the ~66 individual properties above, this chart accepts its **entire** configuration as a
+single JSON object on the **`displayConfig`** property (_Data · Display config_). This is what the
+[Metrics Portal](https://github.com/nblaisdell2/SNCMetricsPortal) binds: a visualization's settings
+live as a row in a ServiceNow table (`x_1295779_metpo_viz_*`) and the REST API returns that row as one
+`display_config` object. Because every chart type accepts the same property, one code path configures
+any chart — the caller never has to know which properties this particular chart exposes.
+
+**Keys** are the ServiceNow column names in `snake_case`, which are exactly the `snake_case` of this
+chart's own property names (`show_legend` → `showLegend`, `y_axis_label` → `yAxisLabel`). camelCase keys
+are accepted too, so hand-authored JSON in UI Builder stays ergonomic. Keys this chart doesn't declare
+are ignored (and logged to the console, so a typo isn't silent); `null` values are treated as "not set".
+
+**Precedence is strict** — this is the part worth internalizing:
+
+| `displayConfig`         | What the chart uses                                                                                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| absent, `null`, or `{}` | The individual properties, exactly as always. **Nothing changes if you don't use this.**                                                                                                 |
+| non-empty               | **The object wins outright.** Every individual property is ignored, and any key the object omits falls back to that property's **default** — _not_ to whatever the property panel holds. |
+
+That second row is deliberate: it makes the object authoritative, so the same `display_config` renders
+the same chart on every instance regardless of panel state.
+
+**Data is never configuration.** This chart's data lives on **`data`** and is always taken from that bound property — never from

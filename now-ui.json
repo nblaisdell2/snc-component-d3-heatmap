@@ -1,6 +1,6 @@
 {
   "components": {
-    "x-2114311-heatmap-chart-uic": {
+    "x-1295779-heatmap-chart-uic": {
       "innerComponents": [],
       "uiBuilder": {
         "associatedTypes": ["global.core", "global.landing-page"],
@@ -80,14 +80,14 @@
           "defaultValue": 0
         },
         {
-          "name": "chartHeight",
+          "name": "height",
           "label": "Display · Chart height (px)",
           "description": "Height of the chart in pixels. Ignored when Cell aspect is Square (the grid then sizes from square cells).",
           "fieldType": "number",
           "defaultValue": 360
         },
         {
-          "name": "fontFamily",
+          "name": "chartFontFamily",
           "label": "Display · Base font family",
           "description": "CSS font-family for chart text that doesn't have its own family set. Blank = inherit from the page.",
           "fieldType": "string",
@@ -101,14 +101,14 @@
           "defaultValue": false
         },
         {
-          "name": "shadowColor",
+          "name": "dropShadowColor",
           "label": "Display · Shadow color (when drop shadow on)",
           "description": "Color of the cell drop shadow (supports rgba).",
           "fieldType": "string",
           "defaultValue": "rgba(0,0,0,0.25)"
         },
         {
-          "name": "shadowBlur",
+          "name": "blurAmountPx",
           "label": "Display · Shadow blur (when drop shadow on)",
           "description": "Blur radius of the drop shadow, in pixels.",
           "fieldType": "number",
@@ -208,21 +208,21 @@
           "defaultValue": 2
         },
         {
-          "name": "cellCornerRadius",
+          "name": "cornerRadius",
           "label": "Cells · Corner radius (px)",
           "description": "Rounded corners of each cell, in pixels. 0 = square corners.",
           "fieldType": "number",
           "defaultValue": 2
         },
         {
-          "name": "cellStroke",
+          "name": "cellBorderColor",
           "label": "Cells · Border color",
           "description": "Stroke color around each cell. Blank = no cell border.",
           "fieldType": "string",
           "defaultValue": ""
         },
         {
-          "name": "cellStrokeWidth",
+          "name": "cellBorderWidth",
           "label": "Cells · Border width (px)",
           "description": "Stroke width around each cell, in pixels. 0 = no border.",
           "fieldType": "number",
@@ -529,7 +529,7 @@
           "defaultValue": ""
         },
         {
-          "name": "xAxisPosition",
+          "name": "axisPosition",
           "label": "X-axis · Position",
           "description": "Where to draw the column labels: along the Bottom or the Top of the grid.",
           "fieldType": "choice",
@@ -695,28 +695,28 @@
           "defaultValue": 8
         },
         {
-          "name": "showCellLabels",
+          "name": "showDataLabels",
           "label": "Labels · Show cell values",
           "description": "Draw the numeric value inside each cell.",
           "fieldType": "boolean",
           "defaultValue": false
         },
         {
-          "name": "cellLabelFormat",
+          "name": "dataLabelFormat",
           "label": "Labels · Value format",
           "description": "D3 number format specifier for the in-cell value labels (e.g. \".0f\", \",.0f\", \"$,.0f\", \".1%\", \".2s\"). Blank = default.",
           "fieldType": "string",
           "defaultValue": ""
         },
         {
-          "name": "cellLabelFontSize",
+          "name": "dataLabelFontSize",
           "label": "Labels · Font size",
           "description": "Font size (px) for the in-cell value labels.",
           "fieldType": "number",
           "defaultValue": 11
         },
         {
-          "name": "cellLabelColor",
+          "name": "dataLabelColor",
           "label": "Labels · Color",
           "description": "Text color for the in-cell value labels. Blank = automatic black/white contrast chosen per cell against its fill color.",
           "fieldType": "string",
@@ -730,7 +730,7 @@
           "defaultValue": 18
         },
         {
-          "name": "showTooltip",
+          "name": "tooltipShow",
           "label": "Tooltip · Show tooltip",
           "description": "Show a hover tooltip over each cell.",
           "fieldType": "boolean",
@@ -770,6 +770,12 @@
           "description": "Tooltip font size, in pixels.",
           "fieldType": "number",
           "defaultValue": 12
+        },
+        {
+          "name": "displayConfig",
+          "label": "Data · Display config (Metrics Portal)",
+          "description": "Metrics Portal: the whole visualization configuration as ONE JSON object — the `display_config` returned by the Metrics Portal REST API. When this is non-empty it TAKES OVER: every individual property above is ignored, and any setting it does not specify falls back to that property's default (not to whatever is set in this panel). Leave it empty ({}) — the normal case in UI Builder — and the individual properties apply as usual. Keys are the ServiceNow column names in snake_case, e.g. {\"show_legend\": true, \"legend_position\": \"right\"}; camelCase keys also work. Chart data is never read from here — bind it to the data property instead.",
+          "fieldType": "json"
         }
       ],
       "actions": [
@@ -852,5 +858,5 @@
       ]
     }
   },
-  "scopeName": "x_2114311_heat_0"
+  "scopeName": "x_1295779_heat_0"
 }

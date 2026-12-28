@@ -9,8 +9,8 @@ configurable matrix **heatmap** with D3 v7. It is a sibling of the **D3 Line
 Chart** / **D3 Column Chart** components and mirrors their architecture and
 conventions -- but its **data shape is different** (see Data contract below).
 
-- Component tag: `x-2114311-heatmap-chart-uic` . Scope: `x_2114311_heat_0` (scopeName must be <= 18 chars)
-- Vendor prefix `x_2114311` is shared with the line/column charts.
+- Component tag: `x-1295779-heatmap-chart-uic` . Scope: `x_1295779_heat_0` (scopeName must be <= 18 chars)
+- Vendor prefix `x_1295779` is shared with the line/column charts.
 - CSS class prefix: `hc` (e.g. `.hc-root`, `.hc-svg`, `.hc-tooltip`, `.hc-cell`).
 
 ## Architecture (important conventions)
@@ -18,7 +18,7 @@ conventions -- but its **data shape is different** (see Data contract below).
 - **Seismic + D3 split.** The snabbdom `view` renders only a single stable
   `<div class="hc-root">`. D3 owns the SVG imperatively.
   `drawChart(container, props, dispatch)` in
-  `src/x-2114311-heatmap-chart-uic/chart.js` fully re-renders on every property
+  `src/x-1295779-heatmap-chart-uic/chart.js` fully re-renders on every property
   change. Never mix snabbdom virtual DOM with D3 mutation on the same nodes.
 - **Lifecycle** (`index.js`): redraw on `COMPONENT_RENDERED` and
   `COMPONENT_PROPERTY_CHANGED`; a `ResizeObserver` (wired in
@@ -41,17 +41,17 @@ scaleQuantize } from 'd3-scale'`, `import { interpolateBlues, ... } from
 
 ## Files
 
-- `src/x-2114311-heatmap-chart-uic/index.js` -- `createCustomElement`: property
+- `src/x-1295779-heatmap-chart-uic/index.js` -- `createCustomElement`: property
   defaults + lifecycle. Note `hasData()` accepts both the flat-array and the
   explicit-order object form before falling back to `SAMPLE_DATA`.
-- `src/x-2114311-heatmap-chart-uic/chart.js` -- the D3 renderer (the bulk of the
+- `src/x-1295779-heatmap-chart-uic/chart.js` -- the D3 renderer (the bulk of the
   logic): `normalizeData` (auto-detects array vs object form), color scale build
   (sequential/diverging/quantize + reverse + fixed domain), band scales, cells
   with missing-cell blanks, auto-contrast labels, color legend (right/bottom),
   tooltip, events, and the rAF animation.
-- `src/x-2114311-heatmap-chart-uic/sampleData.js` -- `SAMPLE_DATA` (a flat cell
+- `src/x-1295779-heatmap-chart-uic/sampleData.js` -- `SAMPLE_DATA` (a flat cell
   array; a day x hour activity matrix).
-- `src/x-2114311-heatmap-chart-uic/styles.scss` -- host/container/tooltip styles.
+- `src/x-1295779-heatmap-chart-uic/styles.scss` -- host/container/tooltip styles.
 - `now-ui.json` -- UI Builder manifest: every property (section-prefixed labels) +
   the `CHART_CLICKED` / `CELL_CLICKED` / `CELL_HOVERED` actions. **Keep this in
   sync with the `properties` block in `index.js` and the prop reads in
@@ -88,7 +88,7 @@ Requires the `snc` CLI + a configured profile. The CLI needs a real instance.
 ## How to verify changes without an instance
 
 ```bash
-node scripts/verify_chart.mjs --chart src/x-2114311-heatmap-chart-uic/chart.js
+node scripts/verify_chart.mjs --chart src/x-1295779-heatmap-chart-uic/chart.js
 ```
 
 Bundles `chart.js` with real d3 (esbuild) and runs `drawChart` in jsdom across a
@@ -101,3 +101,25 @@ scenarios passed during the build.
 
 Update all three places: `now-ui.json` (manifest), `index.js` (default), and the
 read in `chart.js`. Add a scenario to `scripts/verify_chart.mjs`.
+
+## Metrics Portal: the `displayConfig` property
+
+The chart accepts its whole configuration as one JSON object (`displayConfig`), so the Metrics Portal
+can configure any chart type through a single property. See `src/<tag>/displayConfig.js` — it is the
+same file in all 14 chart components.
+
+- **`PROPERTIES` is hoisted out of `createCustomElement`** and `DEFAULTS = defaultsFrom(PROPERTIES)`.
+  One object both registers the component's properties and supplies the fallback values a
+  `displayConfig` resolves against, so the two can't drift.
+- **`render()` resolves first:** `resolveDisplayConfig(boundProperties, DEFAULTS, DATA_PROPS)` returns
+  the effective property set; everything downstream reads it unchanged.
+- **Strict precedence.** Empty (`{}`) / absent config → the bound properties pass straight through. A
+  non-empty config → `{ ...DEFAULTS, ...config }`, i.e. the individual properties are ignored _entirely_
+  and omitted keys fall back to defaults rather than to panel values. Don't "helpfully" turn this into a
+  merge over `properties` — the whole point is that one config object renders identically everywhere.
+- **Keys are snake_case** (the ServiceNow column names), normalized to camelCase; camelCase passes
+  through. Unknown keys are dropped with a `console.warn`.
+- **`DATA_PROPS` is never configurable** — data is bound separately and is restored after the merge, so
+  it can't be clobbered by the config or reset to the sample data in `DEFAULTS`.
+- **Four-places sync now:** a new property goes in `now-ui.json`, `PROPERTIES` in `index.js`, a read in
+  `chart.js` — and it becomes settable via `displayConfig` for free (it's keyed off `DEFAULTS`).

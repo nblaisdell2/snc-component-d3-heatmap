@@ -1,4 +1,4 @@
-import "../src/x-2114311-heatmap-chart-uic";
+import "../src/x-1295779-heatmap-chart-uic";
 import { mountDevHarness } from "./dev-harness";
 
 mountDevHarness(document.body);
@@ -10,5 +10,5 @@ mountDevHarness(document.body);
 // const el = document.createElement('DIV');
 // document.body.appendChild(el);
 // el.innerHTML = `
-// 	<x-2114311-heatmap-chart-uic></x-2114311-heatmap-chart-uic>
+// 	<x-1295779-heatmap-chart-uic></x-1295779-heatmap-chart-uic>
 // `;

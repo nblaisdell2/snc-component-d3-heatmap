@@ -201,20 +201,20 @@ export function drawChart(container, props, dispatch) {
 	const quantizeSteps = Math.max(2, Math.round(num(props.quantizeSteps, 5)));
 
 	const cellPadding = Math.max(0, num(props.cellPadding, 2));
-	const cellCornerRadius = Math.max(0, num(props.cellCornerRadius, 2));
-	const cellStroke = props.cellStroke || '';
-	const cellStrokeWidth = Math.max(0, num(props.cellStrokeWidth, 0));
+	const cellCornerRadius = Math.max(0, num(props.cornerRadius, 2));
+	const cellStroke = props.cellBorderColor || '';
+	const cellStrokeWidth = Math.max(0, num(props.cellBorderWidth, 0));
 	const cellAspect = props.cellAspect === 'square' ? 'square' : 'fit';
 	const noDataColor = props.noDataColor || '#f3f4f6';
 
-	const xAxisPosition = props.xAxisPosition === 'top' ? 'top' : 'bottom';
+	const xAxisPosition = props.axisPosition === 'top' ? 'top' : 'bottom';
 	const xTickRotation = Math.max(-90, Math.min(90, num(props.xTickRotation, 0)));
 
 	const titleFontSize = num(props.titleFontSize, 18);
 	const axisFontSize = num(props.axisFontSize, 12);
-	const cellLabelFontSize = num(props.cellLabelFontSize, 11);
+	const cellLabelFontSize = num(props.dataLabelFontSize, 11);
 	const cellLabelMinSize = Math.max(0, num(props.cellLabelMinSize, 18));
-	const shadowBlur = Math.max(0, num(props.shadowBlur, 4));
+	const shadowBlur = Math.max(0, num(props.blurAmountPx, 4));
 
 	const animationDuration = Math.max(0, num(props.animationDuration, 800));
 	const animate = props.animate !== false && animationDuration > 0;
@@ -232,20 +232,20 @@ export function drawChart(container, props, dispatch) {
 	const colorLegendTitlePosition = ['top', 'bottom', 'left', 'right'].indexOf(props.colorLegendTitlePosition) > -1
 		? props.colorLegendTitlePosition
 		: 'top';
-	const showCellLabels = props.showCellLabels === true;
-	const cellLabelColor = props.cellLabelColor || '';
+	const showCellLabels = props.showDataLabels === true;
+	const cellLabelColor = props.dataLabelColor || '';
 
 	const axisColor = props.axisColor || '#6b7280';
 	const axisTextColor = props.axisTextColor || '#6b7280';
 	const backgroundColor = props.backgroundColor || 'transparent';
-	const fontFamily = props.fontFamily || 'inherit';
+	const fontFamily = props.chartFontFamily || 'inherit';
 	const axisFontFamily = props.axisFontFamily || fontFamily;
 	const chartTitle = props.chartTitle || '';
 	const titleColor = props.titleColor || '#374151';
 	const xAxisLabel = props.xAxisLabel || '';
 	const yAxisLabel = props.yAxisLabel || '';
 
-	const showTooltip = props.showTooltip !== false;
+	const showTooltip = props.tooltipShow !== false;
 	const tooltipTemplate = isBlank(props.tooltipTemplate)
 		? '{swatch}<strong>{x} · {y}</strong><br/>{formattedValue}'
 		: props.tooltipTemplate;
@@ -258,7 +258,7 @@ export function drawChart(container, props, dispatch) {
 		if (isBlank(spec)) return (n) => `${n}`;
 		try { return format(spec); } catch (e) { return (n) => `${n}`; }
 	};
-	const cellFmt = makeFmt(props.cellLabelFormat);
+	const cellFmt = makeFmt(props.dataLabelFormat);
 	const legendFmt = makeFmt(props.colorLegendFormat);
 
 	// ----- value domain (drives the color scale) -----
@@ -303,7 +303,7 @@ export function drawChart(container, props, dispatch) {
 	const rect = container.getBoundingClientRect();
 	const measuredW = Math.floor(rect.width) || container.clientWidth || 0;
 	const width = Math.max(220, measuredW || 600);
-	let height = Math.max(120, num(props.chartHeight, 360));
+	let height = Math.max(120, num(props.height, 360));
 
 	// ----- root svg + click target -----
 	const svg = root
@@ -392,7 +392,7 @@ export function drawChart(container, props, dispatch) {
 		filter.append('feDropShadow')
 			.attr('dx', 0).attr('dy', 1)
 			.attr('stdDeviation', shadowBlur)
-			.attr('flood-color', props.shadowColor || 'rgba(0,0,0,0.25)');
+			.attr('flood-color', props.dropShadowColor || 'rgba(0,0,0,0.25)');
 	}
 
 	const plot = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);

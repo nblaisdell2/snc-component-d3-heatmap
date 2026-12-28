@@ -9,7 +9,7 @@
     </parent>
     <artifactId>heatmap-chart-uic</artifactId>
     <description>D3 Heatmap for UI Builder</description>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <properties>
         <plugin.dir>com.heatmap_chart_uic</plugin.dir>
